@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAAAH</title>
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --surface: #16213e;
+      --accent: #e94560;
+      --text: #eaeaea;
+      --muted: #8b8b9e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+      color: var(--text);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+    }
+    label.block {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    input[type="text"]::placeholder { color: var(--muted); }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    button:hover { opacity: 0.9; }
+    .footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer a {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer a:hover { color: var(--accent); }
+    .status {
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-top: 6px;
+      min-height: 1em;
+    }
+    button.secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    button.secondary:hover { border-color: var(--accent); color: var(--text); }
+    .hint { font-size: 0.7rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>FAAAH</h1>
+
+  <div class="row">
+    <input type="checkbox" id="enabled" checked>
+    <label for="enabled">Enabled</label>
+  </div>
+
+  <label class="block" for="allowedUrls">URL patterns (comma separated)</label>
+  <input type="text" id="allowedUrls" placeholder="localhost, api.example.com">
+
+  <label class="block" for="responseCodes">Response codes (e.g. 500, 5xx, 4xx)</label>
+  <input type="text" id="responseCodes" placeholder="500, 502, 5xx, 4xx">
+
+  <label class="block">Custom sound</label>
+  <div class="row" style="flex-wrap: wrap; gap: 6px;">
+    <input type="file" id="customSoundFile" accept=".mp3,audio/mpeg" style="font-size: 11px; max-width: 100%;">
+    <button type="button" id="clearSound" class="secondary">Default</button>
+  </div>
+  <p class="hint" id="soundStatus" style="margin: 0 0 8px 0;">Using default sound.</p>
+
+  <div>
+    <button id="save">Save</button>
+    <span id="status" class="status" aria-live="polite"></span>
+  </div>
+
+  <div class="footer">
+    <a href="#" id="openOptions">Open full options</a>
+    <br>
+    Built in Bangladesh by <a href="https://github.com/rajurayhan/faah_extension" target="_blank" rel="noopener">Raju Rayhan</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

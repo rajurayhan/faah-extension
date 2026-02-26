@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "FAAAH",
+  "version": "1.0.0",
+  "description": "Plays a sound when configured HTTP response codes occur on allowed URLs.",
+  "permissions": [
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/faaah.mp3"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

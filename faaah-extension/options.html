@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAAAH Options</title>
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --surface: #16213e;
+      --accent: #e94560;
+      --text: #eaeaea;
+      --muted: #8b8b9e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .main {
+      width: 100%;
+      max-width: 32rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+    }
+    label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--muted);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    input[type="text"]::placeholder {
+      color: var(--muted);
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .row:last-of-type { margin-bottom: 0; }
+    input[type="checkbox"] {
+      width: 1.125rem;
+      height: 1.125rem;
+      accent-color: var(--accent);
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    button {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.6rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.9; }
+    button:active { opacity: 0.85; }
+    button.secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--muted);
+    }
+    button.secondary:hover { border-color: var(--accent); color: var(--text); }
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      padding: 0.6rem 1rem;
+      background: var(--surface);
+      border: 1px solid rgba(233, 69, 96, 0.4);
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      opacity: 0;
+      transform: translateY(0.5rem);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.8125rem;
+    }
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="main">
+  <h1>FAAAH</h1>
+  <p class="subtitle">Configure when the sound plays</p>
+
+  <div class="card">
+    <div class="row">
+      <input type="checkbox" id="enabled" checked>
+      <label for="enabled">Extension enabled</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <label for="allowedUrls">Allowed URL patterns (comma separated)</label>
+    <input type="text" id="allowedUrls" placeholder="localhost, api.example.com">
+    <p class="hint">Request URL must contain at least one of these strings (substring match).</p>
+  </div>
+
+  <div class="card">
+    <label for="responseCodes">Response codes that trigger sound (comma separated)</label>
+    <input type="text" id="responseCodes" placeholder="500, 502, 5xx, 4xx">
+    <p class="hint">Exact codes (e.g. 500, 404) or wildcards: 1xx, 2xx, 3xx, 4xx, 5xx.</p>
+  </div>
+
+  <div class="card">
+    <label>Custom sound (MP3)</label>
+    <div class="row">
+      <input type="file" id="customSoundFile" accept=".mp3,audio/mpeg" style="max-width: 100%;">
+      <button type="button" id="clearSound" class="secondary">Use default</button>
+    </div>
+    <p class="hint" id="soundStatus">Using default sound.</p>
+  </div>
+
+  <button id="save">Save</button>
+
+  <div id="toast" class="toast" aria-live="polite">Saved.</div>
+
+  <div class="footer">
+    Built in Bangladesh by <a href="https://github.com/rajurayhan/faah_extension" target="_blank" rel="noopener">Raju Rayhan</a>
+  </div>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
